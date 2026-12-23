@@ -1,0 +1,92 @@
+name: TartStatus
+options:
+  deploymentTarget:
+    macOS: "14.0"
+configFiles:
+  Debug: DeveloperDefaults.xcconfig
+  Release: DeveloperDefaults.xcconfig
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    CODE_SIGN_STYLE: Automatic
+    MARKETING_VERSION: "1.2.0"
+    CURRENT_PROJECT_VERSION: "1.5"
+    TART_RELEASE_VERSION: "1.2.0-alpha.5"
+    TART_LOCAL_SNAPSHOT: "NO"
+    TART_GROUP: "$(DEVELOPMENT_TEAM).$(TART_PREFIX).shared"
+targets:
+  TartStatus:
+    type: application
+    platform: macOS
+    sources:
+      - Sources
+      - Shared
+      - path: LICENSE
+        buildPhase: resources
+      - path: Resources/Assets.xcassets
+        buildPhase: resources
+      - path: Resources/Localization
+        buildPhase: resources
+    dependencies:
+      - target: TartStatusWidget
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: "$(TART_PREFIX).app"
+        SWIFT_ACTIVE_COMPILATION_CONDITIONS: "$(inherited) TART_HOST"
+        ENABLE_APP_SANDBOX: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Generated/App-Info.plist
+      properties:
+        CFBundleDisplayName: Tart Status
+        CFBundleIconName: AppIcon
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSUIElement: true
+        TartGroup: "$(TART_GROUP)"
+        TartLocalSnapshot: "$(TART_LOCAL_SNAPSHOT)"
+        TartReleaseVersion: "$(TART_RELEASE_VERSION)"
+    entitlements:
+      path: Generated/App.entitlements
+      properties:
+        com.apple.security.application-groups: ["$(TART_GROUP)"]
+  TartStatusWidget:
+    type: app-extension
+    platform: macOS
+    sources:
+      - Widget
+      - Shared
+      - path: Resources/Assets.xcassets
+        buildPhase: resources
+      - path: Resources/Localization
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: "$(TART_PREFIX).app.widget"
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+        ENABLE_APP_SANDBOX: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    info:
+      path: Generated/Widget-Info.plist
+      properties:
+        CFBundleDisplayName: Tart Status
+        CFBundleIconName: AppIcon
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        TartGroup: "$(TART_GROUP)"
+        TartLocalSnapshot: "$(TART_LOCAL_SNAPSHOT)"
+        TartReleaseVersion: "$(TART_RELEASE_VERSION)"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
+    entitlements:
+      path: Generated/Widget.entitlements
+      properties:
+        com.apple.security.app-sandbox: true
+        com.apple.security.application-groups: ["$(TART_GROUP)"]
+schemes:
+  TartStatus:
+    build:
+      targets:
+        TartStatus: all

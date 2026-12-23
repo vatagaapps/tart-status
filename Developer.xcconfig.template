@@ -1,0 +1,3 @@
+// Copy to Developer.xcconfig (ignored by Git) and set your own values.
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+TART_PREFIX = com.example.tartstatus

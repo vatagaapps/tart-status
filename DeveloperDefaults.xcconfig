@@ -1,0 +1,3 @@
+// Tracked defaults. Do not put personal signing settings here.
+TART_PREFIX = local.tartstatus
+#include? "Developer.xcconfig"
