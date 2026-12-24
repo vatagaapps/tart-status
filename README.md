@@ -1,39 +1,77 @@
-# TartStatus
+<p align="center">
+  <img src="Resources/AppIcon-preview.png" width="132" alt="TartStatus app icon">
+</p>
 
-A free, lightweight, native macOS companion for [Tart](https://tart.run/). Manage virtual machines from the menu bar, desktop widgets and a single settings window.
+<h1 align="center">TartStatus</h1>
 
-[Документация на русском](README.ru.md) · [Roadmap](docs/roadmap.md) · [Versioning](docs/versioning.md) · [License](LICENSE)
+<p align="center">
+  Your Tart virtual machines, one click away.<br>
+  A free, lightweight native macOS menu bar and desktop widget companion.
+</p>
 
-**[Latest source release: 1.2.0-alpha.5](https://github.com/vatagaapps/tart-status/releases/tag/v1.2.0-alpha.5)** · Apple Silicon · macOS 14+ · Prerelease
+<p align="center">
+  <a href="#installation">Installation</a> ·
+  <a href="#features">Features</a> ·
+  <a href="docs/guide.md">Guide</a> ·
+  <a href="docs/roadmap.md">Roadmap</a> ·
+  <a href="https://github.com/vatagaapps/tart-status/releases">Releases</a> ·
+  <a href="README.ru.md">Русский</a>
+</p>
 
-## Interface preview
+<p align="center">
+  <a href="https://github.com/vatagaapps/tart-status/releases"><img src="https://img.shields.io/github/v/release/vatagaapps/tart-status?include_prereleases&amp;label=source%20release&amp;color=16836b" alt="Latest source release"></a>
+  <a href="https://github.com/vatagaapps/tart-status/actions/workflows/ci.yml"><img src="https://github.com/vatagaapps/tart-status/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI status"></a>
+  <a href="#installation"><img src="https://img.shields.io/badge/macOS-14%2B%20%7C%20Apple%20Silicon-30363d" alt="macOS 14 and newer, Apple Silicon"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
+</p>
 
-TartStatus interface rendered with sample VM data.
+<p align="center">
+  <a href="docs/media/vm-settings.png"><img src="docs/media/vm-settings.png" width="48%" alt="Virtual machine settings"></a>
+  <a href="docs/media/create-vm.png"><img src="docs/media/create-vm.png" width="48%" alt="Create a virtual machine"></a>
+</p>
+<p align="center">
+  <a href="docs/media/widget-preview.png"><img src="docs/media/widget-preview.png" width="360" alt="TartStatus desktop widget"></a>
+</p>
+<p align="center"><sub>TartStatus interface rendered with sample VM data.</sub></p>
+
+Manage [Tart](https://tart.run/) virtual machines without switching to Terminal for routine tasks. Check a VM's status, start or stop it, configure resources, or connect to its screen. TartStatus uses Tart's existing virtual machines and CLI; it does not bundle another hypervisor.
+
+<details>
+<summary>Watch the interface demonstration</summary>
 
 ![TartStatus interface demonstration](docs/media/demo.gif)
 
-[VM settings](docs/media/vm-settings.png) · [Create a VM](docs/media/create-vm.png) · [Widget preview](docs/media/widget-preview.png)
+</details>
 
 ## Features
 
-- Monitor local Tart VMs from the menu bar and small, medium or large desktop widgets.
-- Start headless or with a window; request graceful shutdown. Force stop is a separate confirmed action.
-- Configure CPU, RAM, disk growth, and shared folders per VM; folders are read-only by default.
-- Create or clone VMs with explicit settings and no automatic startup.
-- Configure NAT or bridged networking. View storage location and allocated disk size.
-- Open Screen Sharing for a running VM that already has authorized sharing enabled.
-- Opt in to VM suspension and resume under conservative compatibility checks; no automatic sleep.
+### Control from the menu bar or desktop
+
+- Monitor local VMs, including status and IP address when available.
+- Start headless or with a graphical window, request graceful shutdown, or confirm a separate force stop.
+- Use interactive widgets in small, medium and large sizes.
+- Open Screen Sharing for a running VM with authorized guest-side access.
+
+### Create and configure virtual machines
+
+- Create or clone VMs from local machines, OCI images or an IPSW, as supported by Tart.
+- Adjust CPU, memory and disk capacity; configure shared folders with read-only or explicit write access.
+- Choose NAT or bridged networking per VM. View the VM's storage location and allocated disk size.
+
+### Manage the VM lifecycle
+
+- Opt in to VM suspension and resume on compatible configurations.
 - Export stopped VMs to a local archive and import under a new name when supported by Tart.
-- Optional manager login item and local keyboard shortcuts.
+- Launch TartStatus at login if enabled, without automatically starting virtual machines.
+- Open settings, create a VM and refresh status with local keyboard shortcuts.
 
-## Build from source
+## Installation
 
-Requirements: Apple Silicon Mac, macOS 14 or later, a compatible full Xcode (16+), XcodeGen, and Tart installed separately. Recent Tart features depend on the installed Tart and macOS versions.
+TartStatus is currently available as a **source-only prerelease**. A signed and notarized binary is not available.
 
-Build and sign with your own Apple Developer Team that supports App Groups.
+**Requirements:** Apple Silicon Mac, macOS 14 or later, Tart installed separately, a compatible full Xcode (16+), and XcodeGen. Some features depend on your Tart and macOS versions.
 
-1. Open Xcode → Settings → Accounts and add your own Apple account. Select your development team and install/create an appropriate Apple Development certificate if needed.
-2. Clone the repository, then prepare a local signing configuration:
+Build using your own Apple Developer Team with the appropriate App Groups capability:
 
 ```sh
 git clone https://github.com/vatagaapps/tart-status.git
@@ -42,42 +80,33 @@ brew install xcodegen
 cp Developer.xcconfig.template Developer.xcconfig
 ```
 
-3. Edit `Developer.xcconfig`: replace `YOUR_TEAM_ID` with your own Team ID and change `TART_PREFIX` to a unique reverse-DNS identifier. This file is ignored by Git. Do not commit credentials or signing material.
-4. Generate and open the project:
+Configure your Team ID and unique bundle identifier prefix in `Developer.xcconfig`, then generate and open the Xcode project:
 
 ```sh
 xcodegen generate
 open TartStatus.xcodeproj
 ```
 
-5. In Xcode, confirm automatic signing with your team for **both TartStatus and TartStatusWidget**. Both targets must use the same App Group (`TEAMID.<your-prefix>.shared`). Register/authorize this group for your team if required. Select the TartStatus scheme and use Product → Run. A free Personal Team may not support all required capabilities; use the appropriate Apple Developer membership for the signed widget.
-6. Alternatively, from Terminal run `./build.sh` with your local config and open the result:
+[Full build and signing instructions](docs/build.md), including the ad hoc local development build, explain both the app and widget targets.
 
-```sh
-./build.sh
-open build/Build/Products/Release/TartStatus.app
-```
+## Local by design
 
-Source distribution only. Signing, provisioning, and notarization of binaries are managed by the developer distributing them.
+TartStatus manages local virtual machines through the Tart CLI. It includes no analytics or external tracking. Shared folders are read-only by default; force stop requires confirmation. VM startup is never automatic. macOS schedules WidgetKit refreshes.
 
-For an ad hoc local development build (not a distributed release):
+Test newer workflows on a disposable VM before use with valuable data. The [user guide](docs/guide.md) covers networking, sleep compatibility, storage, backup and widget behavior.
 
-```sh
-./build-local.sh "$HOME/Desktop/TartStatus-local-1.2.0-alpha.5"
-```
+## Documentation
 
-Open the application and look for its status item in the menu bar. Add the widget using macOS Edit Widgets. The production widget uses App Groups and requires appropriate signing for both targets. The local build uses a restricted file-based mailbox instead; WidgetKit behavior must be verified on the target Mac.
-
-## Documentation and checks
-
-[User guide](docs/guide.md) · [Roadmap](docs/roadmap.md) · [Versioning](docs/versioning.md) · [CI](https://github.com/vatagaapps/tart-status/actions)
-
-VMs are never started automatically. Test new workflows on a disposable guest before using valuable data. See the user guide for compatibility, networking, suspension, backup and widget behavior.
+- [Build and signing](docs/build.md)
+- [User guide](docs/guide.md)
+- [Roadmap](docs/roadmap.md)
+- [Versioning](docs/versioning.md)
+- [CI and automated checks](https://github.com/vatagaapps/tart-status/actions)
 
 ## Contributing
 
-Bug reports and focused contributions are welcome. Please include macOS and Tart versions and reproduction steps, using synthetic VM names and removing private data. Do not include VM disks, passwords, credentials, personal IP addresses or shared folder contents in issues.
+Bug reports and focused contributions are welcome. Include macOS and Tart versions, reproducible steps and synthetic VM names. Do not share VM disks, credentials, personal IP addresses or private shared-folder contents in public issues.
 
-## License
+[Open an issue](https://github.com/vatagaapps/tart-status/issues) · [License](LICENSE)
 
-MIT. Tart is a separate dependency with its own [license](https://github.com/openai/tart/blob/main/LICENSE). This project is not affiliated with Tart's maintainers.
+TartStatus is MIT-licensed and independent of the Tart project. Tart is a separate dependency with its own [license](https://github.com/openai/tart/blob/main/LICENSE).
